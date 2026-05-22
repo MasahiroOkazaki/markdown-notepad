@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Markdownメモ帳</title>
-<meta name="description" content="シンプルなMarkdownエディタ">
+<title>Markdown Notepad</title>
+<meta name="description" content="Simple Markdown Editor">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1e1e1e" media="(prefers-color-scheme: dark)">
 <link rel="manifest" id="manifest-link">
@@ -86,17 +86,17 @@ body { font-family: var(--font); background: var(--bg); color: var(--text); disp
 <body>
 
 <div id="toolbar">
-  <button onclick="fileNew()" title="新規 (Ctrl+N)">
-    <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>新規
+  <button onclick="fileNew()" title="New (Ctrl+N)">
+    <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>New
   </button>
-  <button onclick="fileOpen()" title="開く (Ctrl+O)">
-    <svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>開く
+  <button onclick="fileOpen()" title="Open (Ctrl+O)">
+    <svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>Open
   </button>
-  <button onclick="fileSave()" title="上書き保存 (Ctrl+S)">
-    <svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>保存
+  <button onclick="fileSave()" title="Save (Ctrl+S)">
+    <svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>Save
   </button>
-  <button onclick="fileSaveAs()" title="別名で保存 (Ctrl+Shift+S)">
-    <svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/><line x1="20" y1="8" x2="23" y2="8"/><line x1="21.5" y1="6.5" x2="21.5" y2="9.5"/></svg>別名保存
+  <button onclick="fileSaveAs()" title="Save As (Ctrl+Shift+S)">
+    <svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/><line x1="20" y1="8" x2="23" y2="8"/><line x1="21.5" y1="6.5" x2="21.5" y2="9.5"/></svg>Save As
   </button>
   <div class="sep"></div>
   <button onclick="ins('**','**')"><b style="font-size:12px">B</b></button>
@@ -108,69 +108,67 @@ body { font-family: var(--font); background: var(--bg); color: var(--text); disp
   <button onclick="insLine('### ')">H3</button>
   <div class="sep"></div>
   <button onclick="insLine('- ')">
-    <svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>リスト
+    <svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>List
   </button>
   <button onclick="insLine('1. ')">
-    <svg viewBox="0 0 24 24"><line x1="10" y1="6" x2="21" y2="6"/><line x1="10" y1="12" x2="21" y2="12"/><line x1="10" y1="18" x2="21" y2="18"/><path d="M4 6h1v4"/><path d="M4 10h2"/><path d="M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"/></svg>番号
+    <svg viewBox="0 0 24 24"><line x1="10" y1="6" x2="21" y2="6"/><line x1="10" y1="12" x2="21" y2="12"/><line x1="10" y1="18" x2="21" y2="18"/><path d="M4 6h1v4"/><path d="M4 10h2"/><path d="M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"/></svg>Ordered
   </button>
   <button onclick="insLine('> ')">
-    <svg viewBox="0 0 24 24"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>引用
+    <svg viewBox="0 0 24 24"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>Quote
   </button>
   <button onclick="ins('\`','\`')">
-    <svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>コード
+    <svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Code
   </button>
   <button onclick="insLine('---')">
-    <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></svg>区切り
+    <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></svg>Rule
   </button>
   <div class="sep"></div>
   <button onclick="copyAll()">
-    <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>コピー
+    <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy
   </button>
   <button onclick="clearAll()">
-    <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>クリア
+    <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>Clear
   </button>
 </div>
 
 <div id="titlebar">
-  <span id="filename">新規ファイル.md</span>
-  <span id="dirty" title="未保存の変更あり">●</span>
+  <span id="filename">untitled.md</span>
+  <span id="dirty" title="Unsaved changes">●</span>
 </div>
 
 <div id="tabs">
-  <div class="tab active" onclick="setMode('edit')"    id="tab-edit">編集</div>
-  <div class="tab"        onclick="setMode('preview')" id="tab-preview">プレビュー</div>
-  <div class="tab"        onclick="setMode('split')"   id="tab-split">分割</div>
+  <div class="tab active" onclick="setMode('edit')"    id="tab-edit">Edit</div>
+  <div class="tab"        onclick="setMode('preview')" id="tab-preview">Preview</div>
+  <div class="tab"        onclick="setMode('split')"   id="tab-split">Split</div>
 </div>
 
 <div id="panes">
   <div id="editor-pane">
-    <textarea id="editor" spellcheck="false" placeholder="ここにMarkdownを入力…"></textarea>
+    <textarea id="editor" spellcheck="false" placeholder="Type Markdown here…"></textarea>
   </div>
   <div id="preview-pane">
     <div class="md" id="preview"></div>
   </div>
 </div>
 
-<div id="status">0文字 · 0行</div>
+<div id="status">0 chars · 0 lines</div>
 <input type="file" id="fileInput" accept=".md,.txt,.markdown" style="display:none">
 
 <script>
 // ── PWA: inline manifest + icon ──────────────────────
 (function() {
-  // SVG icon: notebook with pen, light bg
+  // アイコン: 背景なし、ノートパッドのみ
   const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-    <rect width="512" height="512" rx="80" fill="#f5f5f0"/>
-    <rect x="120" y="80" width="272" height="352" rx="18" fill="none" stroke="#1a1a1a" stroke-width="24"/>
-    <line x1="120" y1="160" x2="392" y2="160" stroke="#1a1a1a" stroke-width="16"/>
-    <line x1="168" y1="220" x2="344" y2="220" stroke="#1a1a1a" stroke-width="16"/>
-    <line x1="168" y1="270" x2="344" y2="270" stroke="#1a1a1a" stroke-width="16"/>
-    <line x1="168" y1="320" x2="280" y2="320" stroke="#1a1a1a" stroke-width="16"/>
-    <rect x="88" y="130" width="32" height="60" rx="6" fill="#1a1a1a"/>
-    <rect x="88" y="220" width="32" height="60" rx="6" fill="#1a1a1a"/>
-    <rect x="88" y="310" width="32" height="60" rx="6" fill="#1a1a1a"/>
+    <rect x="100" y="60" width="312" height="392" rx="20" fill="none" stroke="#1a1a1a" stroke-width="28"/>
+    <line x1="100" y1="148" x2="412" y2="148" stroke="#1a1a1a" stroke-width="20"/>
+    <line x1="152" y1="210" x2="360" y2="210" stroke="#1a1a1a" stroke-width="18"/>
+    <line x1="152" y1="265" x2="360" y2="265" stroke="#1a1a1a" stroke-width="18"/>
+    <line x1="152" y1="320" x2="280" y2="320" stroke="#1a1a1a" stroke-width="18"/>
+    <rect x="68" y="118" width="36" height="64" rx="6" fill="#1a1a1a"/>
+    <rect x="68" y="212" width="36" height="64" rx="6" fill="#1a1a1a"/>
+    <rect x="68" y="306" width="36" height="64" rx="6" fill="#1a1a1a"/>
   </svg>`;
 
-  // PNG変換してアイコンを生成
   function svgToPngDataURL(svg, size) {
     return new Promise(resolve => {
       const img = new Image();
@@ -192,21 +190,18 @@ body { font-family: var(--font); background: var(--bg); color: var(--text); disp
     const icon192 = await svgToPngDataURL(svgIcon, 192);
     const icon512 = await svgToPngDataURL(svgIcon, 512);
 
-    // favicon
     const favicon = document.createElement('link');
     favicon.rel = 'icon'; favicon.type = 'image/png'; favicon.href = icon192;
     document.head.appendChild(favicon);
 
-    // apple touch icon
     const apple = document.createElement('link');
     apple.rel = 'apple-touch-icon'; apple.href = icon192;
     document.head.appendChild(apple);
 
-    // manifest
     const manifest = {
-      name: 'Markdownメモ帳',
-      short_name: 'MDメモ帳',
-      description: 'シンプルなMarkdownエディタ',
+      name: 'Markdown Notepad',
+      short_name: 'MD Notepad',
+      description: 'Simple Markdown Editor',
       start_url: location.href,
       display: 'standalone',
       background_color: '#ffffff',
@@ -218,13 +213,11 @@ body { font-family: var(--font); background: var(--bg); color: var(--text); disp
       ]
     };
     const blob = new Blob([JSON.stringify(manifest)], {type: 'application/json'});
-    const murl = URL.createObjectURL(blob);
-    document.getElementById('manifest-link').href = murl;
+    document.getElementById('manifest-link').href = URL.createObjectURL(blob);
 
-    // Service Worker (キャッシュで完全オフライン動作)
     if ('serviceWorker' in navigator) {
       const swCode = `
-const CACHE = 'md-notepad-v1';
+const CACHE = 'md-notepad-v2';
 const ASSETS = [${JSON.stringify(location.href)}];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)));
@@ -240,15 +233,14 @@ self.addEventListener('fetch', e => {
   e.respondWith(caches.match(e.request).then(r => r || fetch(e.request)));
 });`;
       const swBlob = new Blob([swCode], {type: 'application/javascript'});
-      const swUrl = URL.createObjectURL(swBlob);
-      navigator.serviceWorker.register(swUrl, {type: 'classic'}).catch(() => {});
+      navigator.serviceWorker.register(URL.createObjectURL(swBlob), {type: 'classic'}).catch(() => {});
     }
   }
 
   setupPWA();
 })();
 
-// ── App core ────────────────────────────────────────
+// ── App core ─────────────────────────────────────────
 const editor     = document.getElementById('editor');
 const preview    = document.getElementById('preview');
 const edPane     = document.getElementById('editor-pane');
@@ -259,31 +251,31 @@ const filenameEl = document.getElementById('filename');
 const dirtyEl    = document.getElementById('dirty');
 const fileInput  = document.getElementById('fileInput');
 
-let currentFilename = '新規ファイル.md';
+let currentFilename = 'untitled.md';
 let savedContent = '';
 let fileHandle = null;
 
-const DEFAULT = `# Markdownメモ帳へようこそ
+const DEFAULT = `# Welcome to Markdown Notepad
 
-**太字**、*斜体*、~~打ち消し~~ などが使えます。
+**Bold**, *italic*, ~~strikethrough~~ and more.
 
-## 機能
-- ツールバーで書式を挿入
-- **編集 / プレビュー / 分割** の3モード
-- ファイルの新規・開く・保存・別名保存に対応
+## Features
+- Toolbar for quick formatting
+- **Edit / Preview / Split** modes
+- New, Open, Save, Save As support
 
-## コード例
+## Code example
 \`\`\`js
 console.log("Hello, Markdown!");
 \`\`\`
 
-> 引用文はこのように表示されます。
+> Blockquotes look like this.
 
 ---
 
-| 列1 | 列2 |
-|-----|-----|
-| A   | B   |
+| Col 1 | Col 2 |
+|-------|-------|
+| A     | B     |
 `;
 
 editor.value = DEFAULT;
@@ -303,7 +295,7 @@ function render() {
 
 function updateStatus() {
   const v = editor.value;
-  statusEl.textContent = v.length + '文字 · ' + (v === '' ? 0 : v.split('\n').length) + '行';
+  statusEl.textContent = v.length + ' chars · ' + (v === '' ? 0 : v.split('\n').length) + ' lines';
 }
 
 function setMode(m) {
@@ -321,8 +313,8 @@ function setMode(m) {
 }
 
 function fileNew() {
-  if (editor.value !== savedContent && !confirm('未保存の変更があります。破棄して新規作成しますか？')) return;
-  editor.value = ''; savedContent = ''; currentFilename = '新規ファイル.md'; fileHandle = null;
+  if (editor.value !== savedContent && !confirm('Unsaved changes will be lost. Continue?')) return;
+  editor.value = ''; savedContent = ''; currentFilename = 'untitled.md'; fileHandle = null;
   filenameEl.textContent = currentFilename; setDirty(false); render(); updateStatus(); editor.focus();
 }
 
@@ -330,14 +322,14 @@ async function fileOpen() {
   if (window.showOpenFilePicker) {
     try {
       const [handle] = await window.showOpenFilePicker({
-        types: [{ description: 'Markdownファイル', accept: { 'text/markdown': ['.md','.markdown','.txt'] } }]
+        types: [{ description: 'Markdown files', accept: { 'text/markdown': ['.md','.markdown','.txt'] } }]
       });
       fileHandle = handle;
       const file = await handle.getFile();
       const text = await file.text();
       editor.value = text; savedContent = text; currentFilename = file.name;
       filenameEl.textContent = currentFilename; setDirty(false); render(); updateStatus(); editor.focus();
-    } catch (e) { if (e.name !== 'AbortError') alert('ファイルを開けませんでした: ' + e.message); }
+    } catch (e) { if (e.name !== 'AbortError') alert('Could not open file: ' + e.message); }
   } else { fileInput.click(); }
 }
 
@@ -349,22 +341,27 @@ fileInput.addEventListener('change', async () => {
   fileInput.value = '';
 });
 
+// Save: ファイルハンドルがあれば直接上書き、なければ Save As へ
 async function fileSave() {
   if (fileHandle) {
     try {
       const w = await fileHandle.createWritable();
       await w.write(editor.value); await w.close();
       savedContent = editor.value; setDirty(false);
-    } catch (e) { if (e.name !== 'AbortError') alert('保存できませんでした: ' + e.message); }
-  } else { fileSaveAs(); }
+    } catch (e) { if (e.name !== 'AbortError') alert('Could not save: ' + e.message); }
+  } else {
+    // 初回のみ Save As ダイアログ
+    fileSaveAs();
+  }
 }
 
+// Save As: 常にダイアログを出す
 async function fileSaveAs() {
   if (window.showSaveFilePicker) {
     try {
       const handle = await window.showSaveFilePicker({
         suggestedName: currentFilename,
-        types: [{ description: 'Markdownファイル', accept: { 'text/markdown': ['.md','.markdown','.txt'] } }]
+        types: [{ description: 'Markdown files', accept: { 'text/markdown': ['.md','.markdown','.txt'] } }]
       });
       fileHandle = handle;
       const w = await handle.createWritable();
@@ -372,7 +369,7 @@ async function fileSaveAs() {
       const file = await handle.getFile();
       currentFilename = file.name; savedContent = editor.value;
       filenameEl.textContent = currentFilename; setDirty(false);
-    } catch (e) { if (e.name !== 'AbortError') alert('保存できませんでした: ' + e.message); }
+    } catch (e) { if (e.name !== 'AbortError') alert('Could not save: ' + e.message); }
   } else {
     const blob = new Blob([editor.value], { type: 'text/markdown' });
     const url = URL.createObjectURL(blob);
@@ -400,13 +397,13 @@ function copyAll() {
   navigator.clipboard.writeText(editor.value).then(() => {
     const btn = document.querySelector('[onclick="copyAll()"]');
     const orig = btn.innerHTML;
-    btn.innerHTML = btn.innerHTML.replace('コピー', '✓ コピー済');
+    btn.innerHTML = btn.innerHTML.replace('Copy', '✓ Copied');
     setTimeout(() => btn.innerHTML = orig, 1500);
   });
 }
 
 function clearAll() {
-  if (confirm('メモをクリアしますか？')) {
+  if (confirm('Clear all content?')) {
     editor.value = ''; render(); updateStatus(); editor.focus();
     setDirty(editor.value !== savedContent);
   }
